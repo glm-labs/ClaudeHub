@@ -224,7 +224,7 @@ final class RemoteAccess: ObservableObject {
     /// while away from the desk; a device asking is the next best moment.
     func refreshSessionsIfStale() {
         guard let store else { return }
-        if let last = lastSessionsRefresh, Date().timeIntervalSince(last) < 20 { return }
+        if let last = lastSessionsRefresh, Date().timeIntervalSince(last) < 60 { return }
         lastSessionsRefresh = Date()
         store.refresh()
     }
